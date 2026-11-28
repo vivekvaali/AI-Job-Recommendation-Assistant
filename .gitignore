@@ -221,3 +221,48 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# AI Job Recommendation Assistant
+# ==========================================
+
+# Private database and embeddings
+*.db
+*.sqlite
+*.sqlite3
+*.npy
+
+# Downloaded datasets
+*.csv
+
+# Personal resumes and documents
+*.pdf
+*resume*
+
+# API keys and environment secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Google Colab and Jupyter
+.ipynb_checkpoints/
+drive/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
