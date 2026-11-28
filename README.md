@@ -1,62 +1,67 @@
 # AI Job Recommendation Assistant
 
-An AI-powered job recommendation application that analyses candidate resumes and recommends relevant job opportunities based on skills, education, experience and career preferences.
+An AI-powered job recommendation application that analyses a candidate's resume and recommends relevant job opportunities based on skills, education, experience, and profile relevance.
+
+Built using Python, Streamlit, Google Gemini, TF-IDF, Sentence Transformers, semantic search, and SQLite.
 
 ## Project Overview
 
-The AI Job Recommendation Assistant uses Large Language Models (LLMs), Natural Language Processing (NLP) and semantic similarity techniques to understand candidate profiles and identify relevant job opportunities.
+The AI Job Recommendation Assistant helps candidates discover relevant job opportunities by extracting information from their resumes and comparing their profiles with available job descriptions.
 
-Candidates can upload their resumes in PDF format. The application extracts profile information, compares it with job postings and ranks opportunities based on relevance.
+The application uses language models and machine learning-based matching techniques to generate personalised job recommendations.
 
-## Features
+## Key Features
 
-- **Resume Upload:** Upload resumes in PDF format.
-- **AI Profile Extraction:** Uses Gemini API to extract education, skills, experience, projects and job preferences.
-- **Structured Profile Generation:** Converts resume information into structured JSON.
-- **TF-IDF Matching:** Compares candidate profiles with job descriptions using text similarity.
-- **Semantic Search:** Uses Sentence Transformers embeddings to identify contextual similarities.
-- **Skill Matching:** Identifies skills shared between candidate profiles and job descriptions.
-- **Job Ranking:** Combines multiple relevance scores to rank job opportunities.
-- **Eligibility Indicators:** Provides preliminary experience and seniority checks.
-- **Interactive Interface:** Displays the top 20 recommendations using Streamlit.
+- **Resume Parsing:** Extracts candidate information from PDF resumes using Google Gemini.
+- **Profile Extraction:** Identifies education, skills, experience, projects, and job preferences.
+- **Skill Matching:** Compares candidate skills with job description content.
+- **Semantic Search:** Uses sentence embeddings to identify contextual similarity between candidate profiles and job listings.
+- **Job Ranking:** Combines multiple matching scores to rank relevant opportunities.
+- **Eligibility Indicators:** Provides preliminary experience and seniority indicators for job listings.
+- **Interactive Interface:** Provides a user-friendly Streamlit application.
 
-## Technologies Used
+## Application Screenshots
 
-| Technology | Purpose |
+### 1. Application Homepage
+
+![Application Homepage](screenshots/homepage.png)
+
+### 2. Resume Profile Extraction
+
+![Resume Extraction](screenshots/resume_extract.png)
+
+### 3. Job Recommendations
+
+![Job Recommendations](screenshots/job_recommandation.png)
+
+## Technology Stack
+
+| Category | Technologies |
 |---|---|
-| Python | Application development |
-| Streamlit | User interface |
-| Gemini API | AI-powered resume profile extraction |
-| Pandas | Data processing |
-| SQLite | Job data storage |
-| Scikit-learn | TF-IDF and cosine similarity |
-| Sentence Transformers | Text embeddings |
-| NumPy | Numerical operations |
-| PyPDF | PDF text extraction |
+| Programming | Python |
+| Frontend | Streamlit |
+| LLM Integration | Google Gemini API |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn |
+| Text Matching | TF-IDF, Cosine Similarity |
+| Semantic Search | Sentence Transformers, Embeddings |
+| Database | SQLite |
+| PDF Processing | PyPDF |
+| Version Control | Git, GitHub |
 
-## Recommendation Methodology
+## Job Matching Methodology
 
 The application combines three matching components:
 
-1. **TF-IDF similarity – 20%:** Measures textual similarity between candidate profiles and job descriptions.
-2. **Skill matching – 30%:** Measures the proportion of candidate skills found in job descriptions.
-3. **Semantic similarity – 50%:** Uses sentence embeddings to compare the meaning and context of candidate profiles and job descriptions.
+| Component | Weight |
+|---|---:|
+| TF-IDF Text Similarity | 20% |
+| Skill Matching | 30% |
+| Semantic Similarity | 50% |
 
-The combined relevance score is calculated using these weights.
+The final matching score is calculated using the weighted combination of these components.
 
-The final results are ranked by their combined scores. Experience and seniority indicators provide additional information for reviewing job suitability.
-
-## Application Workflow
-
-Resume PDF → Text Extraction → Gemini Profile Extraction → Structured Candidate Profile → TF-IDF and Skill Matching → Semantic Similarity → Combined Ranking → Top 20 Job Recommendations
-
-## Dataset
-
-The project uses a historical job-postings dataset sourced from Kaggle:
-
-[PromptCloud – Jobs on Naukri.com](https://www.kaggle.com/datasets/PromptCloudHQ/jobs-on-naukricom)
-
-The dataset contains historical job postings and should not be treated as a source of currently available vacancies.
+These scores represent profile relevance and are not a probability of getting hired.
 
 ## Project Structure
 
@@ -69,10 +74,24 @@ AI-Job-Recommendation-Assistant/
 ├── LICENSE
 ├── .gitignore
 │
-├── job_recommendation.db       # Local data file (not included)
-├── job_embeddings.npy          # Local embedding file (not included)
-└── embedding_job_ids.npy       # Local mapping file (not included)
+├── notebooks/
+│   ├── README.md
+│   └── job_recommendation_pipeline.ipynb
+│
+└── screenshots/
+    ├── README.md
+    ├── homepage.png
+    ├── resume_extract.png
+    └── job_recommandation.png
 ```
+
+## Dataset
+
+The project uses a historical job-posting dataset from Kaggle:
+
+[PromptCloud Naukri.com Job Dataset](https://www.kaggle.com/datasets/PromptCloudHQ/jobs-on-naukricom)
+
+The dataset is used for development and experimentation. It does not represent live job vacancies.
 
 ## Installation and Setup
 
@@ -80,6 +99,7 @@ AI-Job-Recommendation-Assistant/
 
 ```bash
 git clone https://github.com/vivekvaali/AI-Job-Recommendation-Assistant.git
+
 cd AI-Job-Recommendation-Assistant
 ```
 
@@ -89,31 +109,21 @@ cd AI-Job-Recommendation-Assistant
 pip install -r requirements.txt
 ```
 
-### 3. Configure Gemini API Key
+### 3. Configure the Gemini API key
 
-Obtain a Gemini API key and set it as an environment variable.
+Create an environment variable named `GEMINI_API_KEY` containing your own Google Gemini API key.
 
-**Windows PowerShell:**
-```powershell
-$env:GEMINI_API_KEY="your_api_key"
-```
-
-**Linux / macOS:**
-```bash
-export GEMINI_API_KEY="your_api_key"
-```
-
-Never upload your actual API key to GitHub.
+Do not commit API keys or secret credentials to GitHub.
 
 ### 4. Prepare project data
 
-The application requires the following files in the project directory:
+The application requires these locally prepared files in the project directory:
 
 - `job_recommendation.db`
 - `job_embeddings.npy`
 - `embedding_job_ids.npy`
 
-These preprocessed files are not included in this public repository. They must be generated or obtained separately before running the application.
+These generated files are intentionally excluded from the public repository. Use the development notebook and the dataset source to prepare the required data files.
 
 ### 5. Run the application
 
@@ -123,25 +133,27 @@ streamlit run app.py
 
 ## Important Notes and Limitations
 
-- The dataset contains historical job listings, not current vacancies.
-- Match scores represent relevance and are not hiring probabilities.
-- Experience and seniority checks are preliminary indicators, not definitive eligibility decisions.
-- Recommendations depend on the information extracted from the uploaded resume.
-- Job requirements should be independently verified before applying.
-- A Gemini API key and the required local data files are necessary to run the application.
+- The dataset contains historical job listings, not real-time vacancies.
+- Job matching scores indicate relevance, not hiring probability.
+- Experience and seniority indicators are preliminary checks and should not be treated as final eligibility decisions.
+- Users should independently verify job requirements before applying.
+- Resume information is processed to extract candidate profiles. Users should avoid sharing sensitive information unnecessarily.
 
-## Privacy and Security
+## Future Enhancements
 
-- The application redacts detected email addresses and phone numbers before sending resume text to Gemini.
-- API credentials are read through environment variables.
-- Personal resumes, API keys, database files and embedding files should not be committed to the public repository.
+- Integration with live job sources.
+- Improved job eligibility filtering.
+- Enhanced skill extraction and matching.
+- More advanced recommendation and ranking techniques.
 
 ## Author
 
-**Vivek**
+**Vivek N K**
+
+Information Science and Engineering
 
 GitHub: [vivekvaali](https://github.com/vivekvaali)
 
 ---
 
-*Developed as a personal project to explore AI-powered resume analysis, semantic search and personalized job recommendations.*
+*Developed as a personal project to explore AI-powered resume analysis, semantic search, and personalised job recommendations.*
